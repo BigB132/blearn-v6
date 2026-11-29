@@ -4,6 +4,7 @@ const mainModuleRouter = express.Router();
 const { authenticate } = require('../controllers/authController')
 
 const Subject = require('../models/subjectModel');
+const Schedule = require('../models/scheduleModel');
 const { z } = require('zod');
 
 const subjectSchema = z.object({
@@ -22,6 +23,26 @@ const subjectEditSchema = z.object({
 const subjectDeleteSchema = z.object({
     subjectId: z.string().max(32, "Like genuinly what are you even trying"),
 });
+
+// const scheduleSchema = z.object({
+//     schedule: z.array(
+//         z.array(
+//             z.union([
+//             z.literal(""),
+//             z.literal("none"),
+//             z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid id format"),
+//             ])
+//         )
+//         .min(1)
+//         .max(10)
+//     )
+//         .min(1)
+//         .max(6)
+//         .refine(
+//             (rows) => rows.every((row) => row.length === rows[0]?.length),
+//             { message: "All columns need to have the same length" }
+//         )
+// })
 
 mainModuleRouter.get('/subjects', authenticate, async (req, res) => {
 
@@ -120,6 +141,56 @@ mainModuleRouter.delete('/subjects', authenticate, async (req, res) => {
         res.status(500).json({ error: 'Internal server error' })
     }
 
+
+})
+
+// SCHEDULE
+
+mainModuleRouter.get('/schedule', authenticate, async (req, res) => {
+
+    try {
+        const schedule = await Schedule.findOne({ userId: req.userId });
+
+        if(schedule) {
+            res.status(200).json(schedule.schedule);
+        } else {
+            res.status(500).json({ error: 'Something went wrong'});
+        }
+    } catch (err) {
+        console.log("Error while fetching schedule:", err);
+        res.status(500).json({ error: 'Internal server error'});
+    }
+})
+
+mainModuleRouter.post('/schedule', authenticate, async (req, res) => {
+    
+    // TODO
+    // const parsed = scheduleSchema.safeParse(req.body);
+
+    // if (!parsed.success) {
+    //     return res.status(400).json({
+    //         error: 'Validation failed',
+    //         details: parsed.error.flatten().fieldErrors,
+    //     })
+    // }
+
+
+    const { schedule } = req.body;
+
+    try {
+
+        const newSchedule = new Schedule({
+            userId: req.userId,
+            schedule,
+        })
+
+        await newSchedule.save();
+
+        res.status(200).json({ state: 'success'})
+
+    } catch (err) {
+        res.status(500).json({ error: 'Internal server error' })
+    }
 
 })
 

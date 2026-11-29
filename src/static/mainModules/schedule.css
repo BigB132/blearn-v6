@@ -1,0 +1,38 @@
+.box {
+    background-color: #064666;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    margin: 8px;
+    width:auto;
+    border: 4px solid #219ebc;
+    min-height: 64px;
+    border-radius: 12px;
+}
+
+.flexbox {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.table {
+    display: flex;
+    border-radius: 16px;
+}
+
+.column { 
+
+}
+
+.cell {
+    border: 1px solid black;
+    border-collapse: collapse;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    display: grid;
+    padding: 4px;
+    height: 64px;
+}

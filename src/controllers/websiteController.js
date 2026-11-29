@@ -36,6 +36,7 @@ websiteController.get('/auth/logout', (req, res) => { serveWebsite(res, '../page
 // MAIN MODULES
 websiteController.get('/dashboard', authenticate, requireAuth, (req, res) => { serveWebsite(res, '../pages/dashboard') })
 websiteController.get('/subjects', authenticate, requireAuth, (req, res) => { serveWebsite(res, '../pages/mainModules/subjects') })
+websiteController.get('/schedule', authenticate, requireAuth, (req, res) => { serveWebsite(res, '../pages/mainModules/schedule') })
 
 
 module.exports = websiteController;

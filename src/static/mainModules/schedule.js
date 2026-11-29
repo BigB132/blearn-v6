@@ -1,0 +1,205 @@
+let subjects = [];
+let schedule = [
+        [ "", "", "" ], //TIME
+        [ "", "", "" ], //MONDAY
+        [ "", "", "" ], //TUESDAY
+        [ "", "", "" ], //WEDNESDAY
+        [ "", "", "" ], //THURSDAY
+        [ "", "", "" ], //FRIDAY
+];
+
+function addTime() {
+    for (const day of schedule) {
+        day.push("none")
+    }
+
+    generateEditTable()
+}
+
+async function fetchSubjects() {
+    try {
+        const response = await fetch('/api/mainModules/subjects');
+        if(response.ok) {
+            const data = await response.json();
+            console.log("Subjects:", data);
+            subjects = data;
+        } else {
+            console.log("Something went wrong while fetching subjects")
+        }
+    } catch (err) {
+        console.log("Error while fetching subjects:", err);
+    }
+
+    fetchSchedule();
+}
+
+async function fetchSchedule() {
+
+    try {
+        const response = await fetch('/api/mainModules/schedule');
+        if(response.ok) {
+            const data = await response.json();
+            console.log("Schedule:", data);
+            schedule = data;
+        } else {
+            console.log("Something went wrong while fetching the schedule")
+        }
+    } catch (err) {
+        console.log("Error while fetching the schedule:", err);
+    }
+
+    generateEditTable()
+}
+
+function generateEditTable() {
+
+    function cell( content ) {
+
+        const text = document.createElement('p');
+        text.textContent = content;
+
+        const cell = document.createElement('div');
+        cell.className = "cell";
+
+        cell.appendChild(text)
+
+        return cell;
+
+    }
+
+    function cellWithButton( label, classname, action ) {
+
+        const btn = document.createElement('button');
+        btn.textContent = label;
+        btn.className = classname;
+        btn.addEventListener('click', action);
+
+        const cell = document.createElement('div');
+        cell.className = "cell";
+
+        cell.appendChild(btn);
+
+        return cell;
+
+    }
+
+    function subjectSelector(subjectId, columnIndex, cellIndex) {
+
+        console.log("Subject:", subjectId)
+
+        const select = document.createElement('select');
+
+        const option = document.createElement('option');
+        option.value = "none";
+        option.textContent = "none";
+        select.appendChild(option)
+
+        subjects.forEach(s => {
+            const option = document.createElement('option');
+            option.value = s._id;
+            option.textContent = s.name;
+            if(s._id == subjectId) {
+                option.selected = true;
+            }
+
+            select.appendChild(option)
+        })
+
+        const cell = document.createElement('div');
+        cell.className = "cell";
+
+        cell.appendChild(select)
+
+        return cell;
+
+    }
+
+    const columnTitles = [ "Time", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" ]
+
+    function generateColumn(data, index, rowcount) {
+
+        console.log("Columndata:", data)
+
+        const column = document.createElement('div');
+        column.className = "column";
+
+        column.appendChild(cell(columnTitles[index]))
+
+        if(index == 0) {
+            for (let i = 0; i < rowcount; i++) {
+                const input = document.createElement('input');
+                input.type = "time";
+                input.value = schedule[0][i]
+
+                input.addEventListener('input', () => { 
+                    schedule[0][i] = input.value;
+                    console.log(schedule);
+                })
+                
+                const cell = document.createElement('div');
+                cell.className = "cell";
+                cell.appendChild(input);
+
+                column.appendChild(cell);
+            }
+            column.appendChild(cellWithButton("Add time", "timebutton", addTime));
+        } else {
+            for (let i = 0; i < rowcount; i++) {
+                column.appendChild(subjectSelector(data[i], index, i))
+            }
+
+        }
+
+
+        if(index == 0) {
+        } else {
+            column.appendChild(cell(""))
+        }
+
+        return column;
+
+    }
+
+    const table = document.createElement('div');
+    table.className = "table";
+    
+    const rowcount = schedule[0].length;
+
+    for (let i = 0; i < 6; i++) {
+        table.appendChild(generateColumn(schedule[i] || [], i, rowcount))
+    }
+
+    document.getElementById("edittable").replaceChildren(table);
+
+}
+
+async function saveEdit() {
+    try {
+        const response = await fetch('/api/mainModules/schedule', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({schedule})
+        })
+
+        if(response.ok) {
+            const data = await response.json();
+            if(data.state == 'success') {
+                console.log("Successfully saved schedule");
+            } else {
+                console.log("Something went wrong while saving schedule");
+            }
+        } else {
+            console.log("Something went wrong while saving schedule");
+        }
+    } catch (err) {
+        console.log("Something went wrong while saving schedule:", err)
+    }
+}
+
+
+
+fetchSubjects();
+
+document.getElementById('savebtn').addEventListener('click', saveEdit)
