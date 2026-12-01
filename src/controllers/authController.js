@@ -29,8 +29,8 @@ const registerSchema = z.object({
 })
 
 const loginSchema = z.object({
-    email: z.email().max(255),
-    password: z.string().trim().min(8).max(32)
+    email: z.email("Invalid email").max(255, "Your email should not exceed 255 symbols"),
+    password: z.string().trim().min(8, "Your password probably contains atleast 8 characters").max(32, "Your password probably does not exceed 32 characters")
 })
 
 function setAuthCookie(res, userId) {
@@ -66,7 +66,7 @@ authRouter.post('/register', authLimiter, async (req, res) => {
 
         const existingUser = await User.findOne({ email });
         if (existingUser) {
-            return res.status(409).json({ error: 'This email is already taken.' })
+            return res.status(401).json({ error: 'This email is already taken.' })
         }
 
         const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
@@ -106,7 +106,10 @@ authRouter.post('/login', authLimiter, async (req, res) => {
 
         const parsed = loginSchema.safeParse(req.body);
         if (!parsed.success) {
-            return res.status(400).json({ error: 'WTH are you doing'})
+            return res.status(400).json({
+                error: 'Validation failed',
+                details: parsed.error.flatten().fieldErrors,
+            })
         }
         
         const { email, password } = parsed.data;
@@ -117,7 +120,7 @@ authRouter.post('/login', authLimiter, async (req, res) => {
         const isPasswordValid = await bcrypt.compare(password, targetHash);
 
         if (!user || !isPasswordValid) {
-            return res.status(401).json({ error: 'Invalid email or password.'})
+            return res.status(401).json({ error: 'Invalid email or password'})
         }
 
         setAuthCookie(res, user.id);
@@ -147,7 +150,7 @@ authRouter.post('/verify', authLimiter, async (req, res) => {
     console.log(token)
 
     if (!token || token.length != 6) {
-        return res.status(404).json({ error: "No token provided!"})
+        return res.status(401).json({ error: "No token provided!"})
     }
 
     console.log(req.cookies.userId)
@@ -164,7 +167,7 @@ authRouter.post('/verify', authLimiter, async (req, res) => {
 
         return res.status(200).json({ state: "success" })
     } else {
-        return res.status(404).json({ error: "Wrong code"});
+        return res.status(401).json({ error: "Wrong code"});
     }
 })
 

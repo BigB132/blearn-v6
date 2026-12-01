@@ -1,3 +1,7 @@
+function showError(error) {
+    document.getElementById('errortext').textContent = error;
+}
+
 async function verify() {
     console.log('Sending request')
 
@@ -23,6 +27,8 @@ async function verify() {
 
         if (response.ok) {
             window.location = "/dashboard"
+        } else if (response.status == 401) {
+            showError('Invalid code')
         }
 
     } catch (err) {

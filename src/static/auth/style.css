@@ -68,3 +68,8 @@
 .form a {
     color: #8ecae6;
 }
+
+.error-text {
+    color: red;
+    text-align: center;
+}
