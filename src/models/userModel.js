@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema({
+    //auth
     username: {
         type: String,
         required: true
@@ -21,6 +22,19 @@ const userSchema = new mongoose.Schema({
     emailToken: {
         type: Number,
     },
+
+    //mainmodules
+    schedule: {
+        type: Array,
+        default: [
+            ["", "", ""],
+            ["", "", ""],
+            ["", "", ""],
+            ["", "", ""],
+            ["", "", ""],
+            ["", "", ""],
+        ]
+    }
 })
 
 const User = mongoose.model('User', userSchema);

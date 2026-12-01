@@ -1,12 +1,5 @@
 let subjects = [];
-let schedule = [
-        [ "", "", "" ], //TIME
-        [ "", "", "" ], //MONDAY
-        [ "", "", "" ], //TUESDAY
-        [ "", "", "" ], //WEDNESDAY
-        [ "", "", "" ], //THURSDAY
-        [ "", "", "" ], //FRIDAY
-];
+let schedule;
 
 function addTime() {
     for (const day of schedule) {
@@ -85,9 +78,11 @@ function generateEditTable() {
 
     function subjectSelector(subjectId, columnIndex, cellIndex) {
 
-        console.log("Subject:", subjectId)
-
         const select = document.createElement('select');
+        select.addEventListener('input', () => {
+            schedule[columnIndex][cellIndex] = select.value;
+            console.log('value changed. new schedule:')
+        })
 
         const option = document.createElement('option');
         option.value = "none";
@@ -118,8 +113,6 @@ function generateEditTable() {
 
     function generateColumn(data, index, rowcount) {
 
-        console.log("Columndata:", data)
-
         const column = document.createElement('div');
         column.className = "column";
 
@@ -127,6 +120,19 @@ function generateEditTable() {
 
         if(index == 0) {
             for (let i = 0; i < rowcount; i++) {
+
+                const remove = document.createElement('button');
+                remove.textContent = "Remove row";
+                remove.className = "removebtn"
+                remove.addEventListener('click', () => {
+                    console.log(i)
+                    schedule.forEach(e => {
+                        e.splice(i, 1);
+                    })
+                    console.log("New schedule:", schedule)
+                    generateEditTable();
+                })
+
                 const input = document.createElement('input');
                 input.type = "time";
                 input.value = schedule[0][i]
@@ -138,11 +144,12 @@ function generateEditTable() {
                 
                 const cell = document.createElement('div');
                 cell.className = "cell";
+                cell.appendChild(remove);
                 cell.appendChild(input);
 
                 column.appendChild(cell);
             }
-            column.appendChild(cellWithButton("Add time", "timebutton", addTime));
+            column.appendChild(cellWithButton("Add time", "submitbtn", addTime));
         } else {
             for (let i = 0; i < rowcount; i++) {
                 column.appendChild(subjectSelector(data[i], index, i))

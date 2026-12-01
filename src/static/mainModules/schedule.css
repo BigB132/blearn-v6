@@ -36,3 +36,25 @@
     padding: 4px;
     height: 64px;
 }
+
+.submitbtn {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    background-color: #fb8500;
+    color: #fff;
+    border-radius: 8px;
+    border: 0px;
+    height: 24px;
+    flex: 1;
+}
+
+.removebtn {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    background-color: #585858;
+    color: #fff;
+    border-radius: 8px;
+    border: 0px;
+    height: 24px;
+    flex: 1;
+}
