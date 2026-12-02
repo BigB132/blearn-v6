@@ -14,6 +14,17 @@ function showError(error) {
     document.getElementById('errortext').textContent = error;
 }
 
+function getSubjectName(id) {
+    console.log(id)
+    for (const subject of subjects) {
+        if (subject._id === id) {
+            return subject.name;
+        }
+    }
+
+    return id;
+}
+
 async function fetchSubjects() {
     try {
         const response = await fetch('/api/mainModules/subjects');
@@ -46,7 +57,52 @@ async function fetchSchedule() {
         console.log("Error while fetching the schedule:", err);
     }
 
-    generateEditTable()
+    generateTable()
+}
+
+function generateTable() {
+
+    function cell( content ) {
+
+        const text = document.createElement('p');
+        text.textContent = content;
+
+        const cell = document.createElement('div');
+        cell.className = "cell";
+
+        cell.appendChild(text)
+
+        return cell;
+
+    }
+
+    const columnTitles = [ "Time", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" ]
+
+    function generateColumn(data, index, rowcount) {
+
+        const column = document.createElement('div');
+        column.className = "column";
+
+        column.appendChild(cell(columnTitles[index]))
+
+        for (let i = 0; i < rowcount; i++) {
+            column.appendChild(cell(getSubjectName(data[i])))
+        }
+
+        return column;
+
+    }
+
+    const table = document.createElement('div');
+    table.className = "table";
+    
+    const rowcount = schedule[0].length;
+
+    for (let i = 0; i < 6; i++) {
+        table.appendChild(generateColumn(schedule[i] || [], i, rowcount))
+    }
+
+    document.getElementById("schedule").replaceChildren(table);
 }
 
 function generateEditTable() {
@@ -90,7 +146,7 @@ function generateEditTable() {
         })
 
         const option = document.createElement('option');
-        option.value = "none";
+        option.value = "";
         option.textContent = "none";
         select.appendChild(option)
 
@@ -204,6 +260,10 @@ async function saveEdit() {
                 document.getElementById('successtext').textContent = "Saved!"
 
                 console.log("Successfully saved schedule");
+                document.getElementById('cancelbtn').textContent = "Close"
+
+                fetchSchedule();
+
             } else {
                 console.log("Something went wrong while saving schedule");
             }
@@ -217,8 +277,20 @@ async function saveEdit() {
     }
 }
 
+function edit() {
+    document.getElementById('editbox').classList = "box"
+    document.getElementById('cancelbtn').textContent = "Cancel"
+    generateEditTable();
+}
+
+function cancelEdit() {
+    document.getElementById('editbox').classList = "box hidden"
+}
+
 
 
 fetchSubjects();
 
 document.getElementById('savebtn').addEventListener('click', saveEdit)
+document.getElementById('editbutton').addEventListener('click', edit);
+document.getElementById('cancelbtn').addEventListener('click', cancelEdit)

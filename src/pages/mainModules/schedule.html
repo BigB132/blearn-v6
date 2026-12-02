@@ -19,25 +19,27 @@
         <p class="subtitle">Here you can manage your schedule.</p>
 
         <div class="box">
-            <h2>Your schedule</h2>
-            <div id="subjects" class="flexbox">
+            <div class="flexbox">
+                <h2>Your schedule</h2>
+                <button id="editbutton" class="editbtn">Edit</button>
+            </div>
+            <div id="schedule" class="flexbox schedule">
                 <p id="subject-text">Loading...</p>
             </div>
         </div>
 
-        <div class="box">
+        <div id="editbox" class="box hidden">
 
             <h2>Edit your schedule</h2>
             <div>
 
-                <div id="edittable" >
-
-                    <!-- generate edit column -->
-
-                </div>
+                <div id="edittable" ></div>
 
             </div>
-            <button id="savebtn" class="submitbtn">Save</button>
+            <div class="flexbox">
+                <button id="cancelbtn" class="cancelbtn">Cancel</button>
+                <button id="savebtn" class="submitbtn">Save</button>
+            </div>
             <p id="errortext" class="errortext"></p>
             <p id="successtext" class="successtext"></p>
 

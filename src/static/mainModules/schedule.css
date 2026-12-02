@@ -15,6 +15,7 @@
     gap: 8px;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
 }
 
 .table {
@@ -44,6 +45,14 @@
     flex: 1;
 }
 
+.editbtn {
+    background-color: #fb8500;
+    color: #fff;
+    border-radius: 8px;
+    border: 0px;
+    height: 24px;
+}
+
 .removebtn {
     margin-top: 8px;
     margin-bottom: 8px;
@@ -61,4 +70,23 @@
 
 .errortext {
     color: red;
+}
+
+.hidden {
+    display: none;
+}
+
+.schedule {
+    margin-bottom: 16px;
+}
+
+.cancelbtn {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    background-color: #585858;
+    color: #fff;
+    border-radius: 8px;
+    border: 0px;
+    height: 24px;
+    flex: 1;
 }
