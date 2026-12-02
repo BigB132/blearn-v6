@@ -193,6 +193,7 @@ async function saveEdit() {
         if(response.ok) {
             const data = await response.json();
             if(data.state == 'success') {
+                document.getElementById('successtext').textContent = "Saved!"
                 console.log("Successfully saved schedule");
             } else {
                 console.log("Something went wrong while saving schedule");

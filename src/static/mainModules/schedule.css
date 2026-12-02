@@ -58,3 +58,7 @@
     height: 24px;
     flex: 1;
 }
+
+.successtext {
+    color: rgb(0, 199, 0);
+}
