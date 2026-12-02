@@ -22,6 +22,19 @@ The user will receive an email with a 6 digit verification code, which they have
 ![login page](./screenshots/login.png)  
 If a user is already registered, they can log in at here.
 
+## Run it yourself!
+
+To run blearn yourself, node.js needs to be installed.  
+Simply download this repo, open a terminal in the main folder and install the dependencies:
+```
+npm install
+```
+
+Once done, you can just start it:
+```
+node .
+```
+
 ## Notes
 
 I made this a few times now, but I almost always made it with like 95% AI and never actually finished it (except [blearn v2](https://github.com/BigB132/blearn-v2))
@@ -32,7 +45,7 @@ Features I want to add:
 - [x] Authentication  
 - [ ] Dashboard  
 - [x] Subjects  
-- [WIP] Schedule  
+- [x] Schedule  
 - [ ] Homeworks (with notifications 1d before due)  
 - [ ] Learn Path Generator (using AI) 
 - [ ] Vocabulary learning tool with flash cards (you can scan vocab pages and AI will turn it into the flash cards)  
