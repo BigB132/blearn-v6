@@ -35,7 +35,7 @@ const loginSchema = z.object({
 
 function setAuthCookie(res, userId) {
     const token = jwt.sign({ sub: userId }, process.env.JWT_SECRET, {
-        expiresIn: '15m',
+        expiresIn: '60m',
         algorithm: 'HS256'
     });
 
@@ -101,7 +101,7 @@ authRouter.post('/register', authLimiter, async (req, res) => {
     }
 })
 
-authRouter.post('/login', authLimiter, async (req, res) => {
+authRouter.post('/login', authenticate, async (req, res) => {
     try {
 
         const parsed = loginSchema.safeParse(req.body);

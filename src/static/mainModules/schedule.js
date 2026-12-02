@@ -3,10 +3,15 @@ let schedule;
 
 function addTime() {
     for (const day of schedule) {
-        day.push("none")
+        day.push("")
     }
 
     generateEditTable()
+}
+
+function showError(error) {
+    console.log(error);
+    document.getElementById('errortext').textContent = error;
 }
 
 async function fetchSubjects() {
@@ -192,12 +197,18 @@ async function saveEdit() {
 
         if(response.ok) {
             const data = await response.json();
+            console.log(response.status)
             if(data.state == 'success') {
+
+                document.getElementById('errortext').textContent = "";
                 document.getElementById('successtext').textContent = "Saved!"
+
                 console.log("Successfully saved schedule");
             } else {
                 console.log("Something went wrong while saving schedule");
             }
+        } else if (response.status === 400) {
+                showError('Please make sure to either give each row a time window or to remove empty rows.')
         } else {
             console.log("Something went wrong while saving schedule");
         }

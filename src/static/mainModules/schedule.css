@@ -22,10 +22,6 @@
     border-radius: 16px;
 }
 
-.column { 
-
-}
-
 .cell {
     border: 1px solid black;
     border-collapse: collapse;
@@ -61,4 +57,8 @@
 
 .successtext {
     color: rgb(0, 199, 0);
+}
+
+.errortext {
+    color: red;
 }

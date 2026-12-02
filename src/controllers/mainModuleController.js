@@ -24,16 +24,29 @@ const subjectDeleteSchema = z.object({
     subjectId: z.string().max(32, "Like genuinly what are you even trying"),
 });
 
+const timeSchema = z.string()
+    .trim()
+    .regex(
+        /^([01]\d|2[0-3]):[0-5]\d$/,
+        "Invalid time format."
+    );
+
+const subjectCellSchema = z.string()
+    .trim()
+    .refine(
+        value => value === "" || /^[a-f\d]{24}$/i.test(value),
+        "Invalid subject ID."
+    ).or(z.literal(""));
+
 const scheduleSchema = z.object({
     schedule: z.tuple([
-        z.tuple([z.string()]),
-        z.tuple([z.string().length(24)]),
-        z.tuple([z.string().length(24)]),
-        z.tuple([z.string().length(24)]),
-        z.tuple([z.string().length(24)]),
-        z.tuple([z.string().length(24)]),
+        z.array(timeSchema),
+
+        ...Array.from({ length: 5 }, () =>
+            z.array(subjectCellSchema)
+        )
     ])
-})
+});
 
 mainModuleRouter.get('/subjects', authenticate, async (req, res) => {
 
@@ -159,6 +172,10 @@ mainModuleRouter.post('/schedule', authenticate, async (req, res) => {
     const parsed = scheduleSchema.safeParse(req.body);
 
     if (!parsed.success) {
+        console.log("ZOD ERRORS:");
+        console.dir(parsed.error.issues, { depth: null });
+
+        console.log("RECEIVED DATA:");
         return res.status(400).json({
             error: 'Validation failed',
             details: parsed.error.flatten().fieldErrors,
@@ -166,7 +183,7 @@ mainModuleRouter.post('/schedule', authenticate, async (req, res) => {
     }
 
 
-    const { schedule } = req.body;
+    const { schedule } = parsed.data;
 
     try {
 
