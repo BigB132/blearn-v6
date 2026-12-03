@@ -46,6 +46,6 @@ Features I want to add:
 - [ ] Dashboard  
 - [x] Subjects  
 - [x] Schedule  
-- [ ] Homeworks (with notifications 1d before due)  
+- [WIP] Homeworks (with notifications 1d before due)  
 - [ ] Learn Path Generator (using AI) 
 - [ ] Vocabulary learning tool with flash cards (you can scan vocab pages and AI will turn it into the flash cards)  

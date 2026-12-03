@@ -1,0 +1,86 @@
+.box {
+    background-color: #064666;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    margin: 8px;
+    width:auto;
+    border: 4px solid #219ebc;
+    min-height: 64px;
+    border-radius: 12px;
+}
+
+.flexbox {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.textinput {
+    color: #ffb703;
+    background-color: #023047;
+    border: 0px;
+    border-radius: 4px;
+    height: 24px;
+    width: 164px;
+}
+
+.largetextinput {
+    color: #ffb703;
+    background-color: #023047;
+    border: 0px;
+    border-radius: 4px;
+    height: 120px;
+    width: 100%;
+}
+
+.submitbtn {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    background-color: #fb8500;
+    color: #fff;
+    border-radius: 8px;
+    border: 0px;
+    height: 24px;
+    flex: 1;
+}
+
+.cancelbtn {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    background-color: #585858;
+    color: #fff;
+    border-radius: 8px;
+    border: 0px;
+    height: 24px;
+    flex: 1;
+}
+
+.subject-card {
+    border-radius: 8px;
+    text-align: center;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    min-width: 80px;
+}
+
+.subject-name {
+    margin: 8px;
+    margin-bottom: 4px;
+}
+
+.subject-teacher {
+    margin: 8px;
+    margin-top: 4px;
+}
+
+.editbtn {
+    text-decoration: underline;
+    background-color: transparent;
+    border: none;
+    color: white;
+}

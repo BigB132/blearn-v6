@@ -4,6 +4,7 @@ const mainModuleRouter = express.Router();
 const { authenticate } = require('../controllers/authController')
 
 const Subject = require('../models/subjectModel');
+const Homework = require('../models/homeworkModel');
 const { z } = require('zod');
 const User = require('../models/userModel');
 
@@ -22,6 +23,25 @@ const subjectEditSchema = z.object({
 
 const subjectDeleteSchema = z.object({
     subjectId: z.string().max(32, "Like genuinly what are you even trying"),
+});
+
+const homeworkSchema = z.object({
+    title: z.string().min(1, "Please give your homework a title.").max(32, "The title of your homework should not exceed 32 characters."),
+    subjectId: z.string().max(32, "Like genuinly what are you even trying"),
+    dueDate: z.iso.datetime({ local: true, precision: -1 }),
+    description: z.string().max(1024, "Your description should not exceed 1024 characters.")
+})
+
+const homeworkEditSchema = z.object({
+    homeworkId: z.string().max(32, "Like genuinly what are you even trying"),
+    title: z.string().min(1, "Please give your homework a title.").max(32, "The title of your homework should not exceed 32 characters."),
+    subjectId: z.string().max(32, "Like genuinly what are you even trying"),
+    dueDate: z.iso.datetime({ local: true, precision: -1 }),
+    description: z.string().max(1024, "Your description should not exceed 1024 characters.")
+})
+
+const homeworkDeleteSchema = z.object({
+    homeworkId: z.string().max(32, "Like genuinly what are you even trying"),
 });
 
 const timeSchema = z.string()
@@ -106,7 +126,7 @@ mainModuleRouter.put('/subjects', authenticate, async (req, res) => {
 
 
     try {
-        const subject = await Subject.findById(subjectId);
+        const subject = await Subject.findOne({ userId: req.userId, _id: subjectId });
 
         subject.name = name;
         subject.color = color;
@@ -168,14 +188,9 @@ mainModuleRouter.get('/schedule', authenticate, async (req, res) => {
 
 mainModuleRouter.post('/schedule', authenticate, async (req, res) => {
     
-    // TODO
     const parsed = scheduleSchema.safeParse(req.body);
 
     if (!parsed.success) {
-        console.log("ZOD ERRORS:");
-        console.dir(parsed.error.issues, { depth: null });
-
-        console.log("RECEIVED DATA:");
         return res.status(400).json({
             error: 'Validation failed',
             details: parsed.error.flatten().fieldErrors,
@@ -196,6 +211,126 @@ mainModuleRouter.post('/schedule', authenticate, async (req, res) => {
     } catch (err) {
         res.status(500).json({ error: 'Internal server error' })
         console.log("Error while saving schedule:", err)
+    }
+
+})
+
+mainModuleRouter.get('/homeworks', authenticate, async (req, res) => {
+    
+    try {
+
+        const homework = await Homework.find({ userId: req.userId });
+        return res.status(200).json(homework);
+
+    } catch (err) {
+
+        console.log("Err while fetching homeworks:", err);
+        return res.status(500).json({ error: "Internal server error" });
+
+    }
+
+})
+
+mainModuleRouter.post('/homeworks', authenticate, async (req, res) => {
+
+    const parsed = homeworkSchema.safeParse(req.body);
+    
+    if (!parsed.success) {
+        return res.status(400).json({
+            error: 'Validation failed',
+            details: parsed.error.flatten().fieldErrors,
+        })
+    }
+
+    const { title, subjectId, dueDate, description } = parsed.data;
+
+    try {
+
+        const newHomework = new Homework({
+            userId: req.userId,
+            title,
+            subjectId,
+            dueDate,
+            description,
+        })
+
+        await newHomework.save();
+
+        return res.status(200).json({ state: "success" })
+
+
+    } catch (err) {
+        
+        console.log("Error while saving new homework:", err);
+        return res.status(500).json({ error: "Internal server error" }) 
+
+    }
+})
+
+mainModuleRouter.put('/homeworks', authenticate, async (req, res) => {
+
+    const parsed = homeworkEditSchema.safeParse(req.body);
+
+    if (!parsed.success) {
+        return res.status(400).json({
+            error: 'Validation failed',
+            details: parsed.error.flatten().fieldErrors,
+        })
+    }
+
+    const { homeworkId, title, subjectId, dueDate, description } = parsed.data;
+
+    try {
+
+        const homework = await Homework.findOne({ userId: req.userId, _id: homeworkId });
+
+        if (homework) {
+
+            homework.title = title;
+            homework.subjectId = subjectId;
+            homework.dueDate = dueDate;
+            homework.description = description;
+
+            await homework.save();
+
+            return res.status(200).json({ state: 'success' })
+
+        } else {
+            return res.status(400).json({ error: "Homework does not exist"});
+        }
+
+    } catch (err) {
+
+        console.log("Error while editing homework:", err);
+        return res.status(500).json({ error: "Internal server error"})
+
+    }
+
+})
+
+mainModuleRouter.delete('/homeworks', authenticate, async (req, res) => {
+
+    const parsed = homeworkDeleteSchema.safeParse(req.body);
+    
+    if (!parsed.success) {
+        return res.status(400).json({
+            error: 'Validation failed',
+            details: parsed.error.flatten().fieldErrors,
+        })
+    }
+
+    const { homeworkId } = parsed.data;
+
+    try {
+
+        await Homework.findByIdAndDelete(homeworkId);
+        res.status(200).json({ state: "success" })
+
+    } catch (err) {
+
+        console.log("Error while deleting homework:", err);
+        return res.status(500).json({ error: "Internal server error" })
+
     }
 
 })

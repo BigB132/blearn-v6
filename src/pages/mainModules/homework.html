@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+
+        <title>Blearn | Homework</title>
+        <link rel="stylesheet" href="/style.css">
+        <link rel="stylesheet" href="mainModules/homework.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    </head>
+
+    <body>
+
+        <h1>Homework</h1>
+        <p class="subtitle">Here you can manage all your homework.</p>
+
+        <div class="box">
+            <h2>Your Homeworks</h2>
+            <div id="homework" class="flexbox">
+                <p id="subject-text">Loading...</p>
+            </div>
+        </div>
+
+        <!-- add div -->
+        <div id="adddiv" class="box">
+            <h2>Add a new homework</h1>
+            <div class="flexbox">
+
+                <div>
+                    <p>Title</p>
+                    <input id="title" class="textinput" type="text" placeholder="Math Homework">
+                </div>
+                <div>
+                    <p>Subject</p>
+                    <select id="subject" class="dropdown">
+                        <option hidden selected disabled>Select a subject</option>
+                    </select>
+                </div>
+                <div>
+                    <p>Due date</p>
+                    <input id="duedate" class="timeinput" type="datetime-local">
+                </div>
+                
+            </div>
+            <div>
+                <p>Description</p>
+                <textarea rows="5" cols="25" id="description" class="largetextinput" placeholder="Finish exercise 4 on page 52"></textarea>
+            </div>
+        
+
+            <button id="add-subject" class="submitbtn">Add</button>
+        </div>
+
+        <script src="/mainModules/homework.js"></script>
+
+    </body>
+
+</html>

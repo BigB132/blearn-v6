@@ -33,10 +33,13 @@ websiteController.get('/auth/login', authenticate, skipIfAuth, (req, res) => { s
 websiteController.get('/auth/verify', (req, res) => { serveWebsite(res, '../pages/auth/verify') })
 websiteController.get('/auth/logout', (req, res) => { serveWebsite(res, '../pages/auth/logout') })
 
-// MAIN MODULES
+// MAIN
 websiteController.get('/dashboard', authenticate, requireAuth, (req, res) => { serveWebsite(res, '../pages/dashboard') })
+
+// MAIN MODULES
 websiteController.get('/subjects', authenticate, requireAuth, (req, res) => { serveWebsite(res, '../pages/mainModules/subjects') })
 websiteController.get('/schedule', authenticate, requireAuth, (req, res) => { serveWebsite(res, '../pages/mainModules/schedule') })
+websiteController.get('/homework', authenticate, requireAuth, (req, res) => { serveWebsite(res, '../pages/mainModules/homework') })
 
 
 module.exports = websiteController;
